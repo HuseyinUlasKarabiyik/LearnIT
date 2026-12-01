@@ -180,6 +180,21 @@ aside {
   border-bottom: 1px solid var(--border-color);
 }
 
+.sidebar-header--title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sidebar-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-bright);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
 .sidebar-search {
   display: flex;
   gap: 0.4rem;
@@ -686,6 +701,51 @@ main {
   text-decoration: underline;
 }
 
+/* Bildirim Kutuları (PHP Kayıt / Giriş Sonuçları) */
+.alert-box {
+  border-radius: 6px;
+  padding: 0.85rem 1rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+
+.alert-box ul {
+  padding-left: 1.2rem;
+  margin-top: 0.35rem;
+}
+
+.alert-error {
+  background-color: rgba(218, 54, 51, 0.14);
+  border: 1px solid var(--danger);
+  color: #ffaba8;
+}
+
+.alert-success {
+  background-color: rgba(46, 160, 67, 0.14);
+  border: 1px solid var(--accent);
+  color: #7ee787;
+}
+
+/* Arama Sayfası */
+.search-bar-grid {
+  display: grid;
+  grid-template-columns: 1fr 180px 180px auto;
+  gap: 0.75rem;
+}
+
+.search-result-badge {
+  background: var(--bg-main);
+  border: 1px solid var(--border-color);
+  color: var(--accent-blue);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+
 /* Mobil Uyum */
 @media (max-width: 768px) {
   body.layout-app {
@@ -714,7 +774,8 @@ main {
   }
 
   .form-row,
-  .filter-bar {
+  .filter-bar,
+  .search-bar-grid {
     grid-template-columns: 1fr;
   }
 

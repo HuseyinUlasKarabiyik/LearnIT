@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kayıt Ol - LearnIT</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Üst Menü -->
+  <header>
+    <a href="index.html" class="brand">
+      <span>&lt;/&gt;</span> LearnIT
+    </a>
+
+    <nav class="nav-links" aria-label="Ana Menü">
+      <a href="index.html" class="nav-link">Dersler</a>
+      <a href="search.html" class="nav-link">Arama</a>
+      <a href="files.html" class="nav-link">Dosya Paylaşımı</a>
+      <a href="lesson-add.html" class="nav-link">+ Ders Ekle</a>
+    </nav>
+
+    <div class="nav-actions">
+      <span class="user-badge">Ziyaretçi</span>
+      <a href="login.html" class="btn btn-secondary">Giriş Yap</a>
+      <a href="register.html" class="btn">Kayıt Ol</a>
+    </div>
+  </header>
+
+  <!-- Kayıt Alanı -->
+  <main class="page-container page-container--narrow">
+    <section class="content-card">
+      <h1 class="card-title">LearnIT Kayıt Ol</h1>
+
+      <form class="post-form post-form--no-margin" method="POST" action="register.php">
+        <div class="form-group">
+          <label for="regUsername">Kullanıcı Adı</label>
+          <input type="text" name="username" id="regUsername" placeholder="Kullanıcı adınız (en az 3 karakter)" minlength="3" maxlength="50" required autocomplete="username">
+        </div>
+
+        <div class="form-group">
+          <label for="regEmail">E-posta Adresi</label>
+          <input type="email" name="email" id="regEmail" placeholder="ornek@marun.edu.tr" maxlength="120" required autocomplete="email">
+        </div>
+
+        <div class="form-group">
+          <label for="regPassword">Şifre</label>
+          <input type="password" name="password" id="regPassword" placeholder="En az 6 karakter" minlength="6" required autocomplete="new-password">
+        </div>
+
+        <div class="form-group">
+          <label for="regPasswordConfirm">Şifre Tekrar</label>
+          <input type="password" name="password_confirm" id="regPasswordConfirm" placeholder="Şifrenizi tekrar girin" minlength="6" required autocomplete="new-password">
+        </div>
+
+        <div class="form-group">
+          <label for="regRole">Hesap Türü</label>
+          <select name="role" id="regRole">
+            <option value="student">Öğrenci Kaydı</option>
+            <option value="instructor">Öğretmen (Eğitmen) Kaydı</option>
+          </select>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-block">Kayıt Ol</button>
+        </div>
+      </form>
+
+      <div class="auth-footer">
+        Zaten hesabınız var mı? <a href="login.html">Giriş Yap</a>
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>

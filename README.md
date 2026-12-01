@@ -9,9 +9,16 @@ Arayüz tamamen **saf HTML5 ve CSS3** ile hazırlanmış olup **JavaScript içer
 ```text
 LearnIT/
 ├── index.html        # Ana sayfa: müfredat listesi, ders içeriği, soru-cevap ve yorumlar
-├── login.html        # Kullanıcı giriş sayfası (öğrenci / eğitmen seçimi)
+├── search.html       # Arama sayfası: ders, dosya ve soru-cevap arama arayüzü
 ├── files.html        # Dosya yükleme, filtreleme ve listeleme sayfası
 ├── lesson-add.html   # Yeni ders / müfredat ekleme sayfası
+├── login.html        # Kullanıcı giriş sayfası (öğrenci / eğitmen seçimi)
+├── register.html     # Kullanıcı kayıt sayfası
+├── login.php         # Giriş doğrulama (password_verify ve oturum yönetimi)
+├── register.php      # Kullanıcı kayıt işlemi (password_hash ile şifre hashleme)
+├── db.php            # PDO (MySQL/MariaDB) veritabanı bağlantısı
+├── helpers.php       # Ortak HTML kaçış ve bildirim sayfası yardımcıları
+├── database.sql      # MySQL/MariaDB veritabanı ve users tablosu şeması
 ├── style.css         # Tüm sayfalar için ortak koyu tema ve duyarlı (responsive) stiller
 ├── README.md         # Proje dokümantasyonu
 └── LICENSE           # GNU General Public License v3.0 (GPLv3)

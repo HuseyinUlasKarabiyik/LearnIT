@@ -19,6 +19,7 @@
 
       <nav class="nav-links" aria-label="Ana Menü">
         <a href="index.html" class="nav-link active">Dersler</a>
+        <a href="search.html" class="nav-link">Arama</a>
         <a href="files.html" class="nav-link">Dosya Paylaşımı</a>
         <a href="lesson-add.html" class="nav-link">+ Ders Ekle</a>
       </nav>
@@ -27,6 +28,7 @@
         <!-- Backend oturumuna göre kullanıcı adı ve rol gösterilebilir -->
         <span class="user-badge">Ziyaretçi</span>
         <a href="login.html" class="btn btn-secondary">Giriş Yap</a>
+        <a href="register.html" class="btn">Kayıt Ol</a>
       </div>
     </header>
 
@@ -35,10 +37,9 @@
 
 
       <aside>
-        <div class="sidebar-header">
-          <form class="sidebar-search" method="GET" action="index.html">
-            <input type="search" name="q" placeholder="Müfredatta ara...">
-          </form>
+        <div class="sidebar-header sidebar-header--title">
+          <span class="sidebar-title">Müfredat</span>
+          <a href="search.html" class="btn btn-secondary btn-sm">Arama</a>
         </div>
         <ul class="course-list">
           <li class="course-item active">
