@@ -1,37 +1,27 @@
+<?php
+declare(strict_types=1);
+
+require_once __DIR__ . '/helpers.php';
+
+startAppSession();
+$user = currentUser();
+?>
 <!DOCTYPE html>
 <html lang="tr">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dosya Paylaşımı - LearnIT</title>
   <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-  <!-- Üst Menü -->
-  <header>
-    <a href="index.html" class="brand">
-      <span>&lt;/&gt;</span> LearnIT
-    </a>
-
-    <nav class="nav-links" aria-label="Ana Menü">
-      <a href="index.html" class="nav-link">Dersler</a>
-      <a href="search.html" class="nav-link">Arama</a>
-      <a href="files.html" class="nav-link active">Dosya Paylaşımı</a>
-      <a href="lesson-add.html" class="nav-link">+ Ders Ekle</a>
-    </nav>
-
-    <div class="nav-actions">
-      <span class="user-badge">Ziyaretçi</span>
-      <a href="login.html" class="btn btn-secondary">Giriş Yap</a>
-      <a href="register.html" class="btn">Kayıt Ol</a>
-    </div>
-  </header>
+  <?php renderHeader('files'); ?>
 
   <!-- Dosya Paylaşımı Ana İçerik -->
   <main class="page-container">
+    <?php renderFlashMessage(); ?>
+
     <div class="page-header">
       <div>
         <h1>Dosya Paylaşımı</h1>
@@ -43,62 +33,62 @@
     <section class="content-card">
       <h2 class="card-title">Yeni Dosya Paylaş</h2>
 
-      <div class="auth-alert">
-        Dosya yükleyebilmek için <a href="login.html">giriş yapmalısınız</a>.
-      </div>
+      <?php if ($user === null): ?>
+        <div class="auth-alert">
+          Dosya yükleyebilmek için <a href="login.php">giriş yapmalısınız</a> veya <a href="register.php">kayıt olmalısınız</a>.
+        </div>
+      <?php endif; ?>
 
-        <form class="post-form post-form--no-margin" method="POST" action="" enctype="multipart/form-data">
-          <div class="form-row">
-            <div class="form-group">
-              <label for="fileTitle">Dosya Başlığı</label>
-              <input type="text" id="fileTitle" name="title" placeholder="Örn: Linux Pipe Özet Notları" required>
-            </div>
-
-            <div class="form-group">
-              <label for="fileLesson">İlgili Ders / Kategori</label>
-              <select id="fileLesson" name="lesson_id" required>
-                <option value="1">Sistem &amp; Linux - Linux Standart Akışlar</option>
-                <option value="2">Veritabanı - B-Tree İndeksleri</option>
-                <option value="0">Genel Kaynaklar</option>
-              </select>
-            </div>
+      <form class="post-form post-form--no-margin" method="POST" action="" enctype="multipart/form-data">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fileTitle">Dosya Başlığı</label>
+            <input type="text" id="fileTitle" name="title" placeholder="Örn: Linux Pipe Özet Notları" required<?= $user === null ? ' disabled' : '' ?>>
           </div>
 
           <div class="form-group">
-            <label for="fileDescription">Açıklama</label>
-            <textarea id="fileDescription" name="description"
-              placeholder="Dosya içeriği hakkında kısa açıklama..."></textarea>
+            <label for="fileLesson">İlgili Ders / Kategori</label>
+            <select id="fileLesson" name="lesson_id" required<?= $user === null ? ' disabled' : '' ?>>
+              <option value="1">Sistem &amp; Linux - Linux Standart Akışlar</option>
+              <option value="2">Veritabanı - B-Tree İndeksleri</option>
+              <option value="0">Genel Kaynaklar</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="fileDescription">Açıklama</label>
+          <textarea id="fileDescription" name="description" placeholder="Dosya içeriği hakkında kısa açıklama..."<?= $user === null ? ' disabled' : '' ?>></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="sharedFileInput">Dosya Seçin</label>
+            <input type="file" id="sharedFileInput" name="shared_file" class="file-input" required<?= $user === null ? ' disabled' : '' ?>>
+            <span class="form-hint">İzin verilen türler backend tarafında doğrulanacaktır (PDF, ZIP, SQL, SH, TXT vb.).</span>
           </div>
 
-          <div class="form-row">
-            <div class="form-group">
-              <label for="sharedFileInput">Dosya Seçin</label>
-              <input type="file" id="sharedFileInput" name="shared_file" class="file-input" required>
-              <span class="form-hint">İzin verilen türler backend tarafında doğrulanacaktır (PDF, ZIP, SQL, SH, TXT
-                vb.).</span>
-            </div>
-
-            <div class="form-group">
-              <label for="fileVisibility">Erişim İzni</label>
-              <select id="fileVisibility" name="visibility">
-                <option value="all">Herkese Açık</option>
-                <option value="students">Sadece Kayıtlı Öğrenciler</option>
-                <option value="instructor">Sadece Eğitmenler</option>
-              </select>
-            </div>
+          <div class="form-group">
+            <label for="fileVisibility">Erişim İzni</label>
+            <select id="fileVisibility" name="visibility"<?= $user === null ? ' disabled' : '' ?>>
+              <option value="all">Herkese Açık</option>
+              <option value="students">Sadece Kayıtlı Öğrenciler</option>
+              <option value="instructor">Sadece Eğitmenler</option>
+            </select>
           </div>
+        </div>
 
-          <div class="form-actions">
-            <button type="submit" class="btn">Dosyayı Yükle ve Paylaş</button>
-          </div>
-        </form>
+        <div class="form-actions">
+          <button type="submit" class="btn"<?= $user === null ? ' disabled' : '' ?>>Dosyayı Yükle ve Paylaş</button>
+        </div>
+      </form>
     </section>
 
     <!-- Paylaşılan Dosyalar Listesi -->
     <section class="content-card">
       <h2 class="card-title">Paylaşılan Dosyalar</h2>
 
-      <form class="filter-bar" method="GET" action="files.html">
+      <form class="filter-bar" method="GET" action="files.php">
         <input type="search" name="q" placeholder="Dosya adı veya açıklamada ara...">
         <select name="category">
           <option value="">Tüm Kategoriler</option>
@@ -125,11 +115,13 @@
           </div>
 
           <div class="file-actions">
-              <a href="#" class="btn btn-sm">İndir</a>
+            <a href="#" class="btn btn-sm">İndir</a>
+            <?php if ($user !== null): ?>
               <form method="POST" action="">
                 <input type="hidden" name="file_id" value="1">
                 <button type="submit" class="btn btn-danger btn-sm">Sil</button>
               </form>
+            <?php endif; ?>
           </div>
         </article>
 
@@ -139,8 +131,7 @@
               <span class="file-ext-badge">SQL</span>
               <span class="file-title">B-Tree İndeks Performans Test Sorguları</span>
             </div>
-            <p class="file-desc">PostgreSQL üzerinde EXPLAIN ANALYZE ile indeks karşılaştırması yapan örnek SQL dosyası.
-            </p>
+            <p class="file-desc">PostgreSQL üzerinde EXPLAIN ANALYZE ile indeks karşılaştırması yapan örnek SQL dosyası.</p>
             <div class="file-meta">
               <span>Kategori: Veritabanı</span>
               <span>Yükleyen: Ahmet</span>
@@ -149,11 +140,13 @@
           </div>
 
           <div class="file-actions">
-              <a href="#" class="btn btn-sm">İndir</a>
+            <a href="#" class="btn btn-sm">İndir</a>
+            <?php if ($user !== null): ?>
               <form method="POST" action="">
                 <input type="hidden" name="file_id" value="2">
                 <button type="submit" class="btn btn-danger btn-sm">Sil</button>
               </form>
+            <?php endif; ?>
           </div>
         </article>
       </div>
@@ -161,5 +154,4 @@
   </main>
 
 </body>
-
 </html>

@@ -1,6 +1,8 @@
 <?php
 declare(strict_types=1);
 
+require_once __DIR__ . '/auth.php';
+
 /**
  * HTML çıktılarını XSS'e karşı güvenli hale getirir.
  */
@@ -10,71 +12,62 @@ function e(string $value): string
 }
 
 /**
- * Kayıt ve giriş işlemlerinin sonucunu style.css ile uyumlu bir HTML sayfası olarak basar.
- *
- * @param string[] $messages
+ * Tüm sayfalarda ortak üst menüyü aktif oturum durumuna göre basar.
  */
-function renderResultPage(
-    string $pageTitle,
-    string $heading,
-    array $messages,
-    bool $isSuccess,
-    string $primaryHref,
-    string $primaryLabel,
-    ?string $secondaryHref = null,
-    ?string $secondaryLabel = null
-): void {
-    $alertClass = $isSuccess ? 'alert-success' : 'alert-error';
+function renderHeader(string $activePage = ''): void
+{
+    $user = currentUser();
+    $csrfToken = getCsrfToken();
     ?>
-<!DOCTYPE html>
-<html lang="tr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title><?= e($pageTitle) ?> - LearnIT</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
+  <!-- Üst Menü -->
   <header>
-    <a href="index.html" class="brand">
+    <a href="index.php" class="brand">
       <span>&lt;/&gt;</span> LearnIT
     </a>
+
     <nav class="nav-links" aria-label="Ana Menü">
-      <a href="index.html" class="nav-link">Dersler</a>
-      <a href="search.html" class="nav-link">Arama</a>
-      <a href="files.html" class="nav-link">Dosya Paylaşımı</a>
-      <a href="lesson-add.html" class="nav-link">+ Ders Ekle</a>
+      <a href="index.php" class="nav-link<?= $activePage === 'index' ? ' active' : '' ?>">Dersler</a>
+      <a href="search.php" class="nav-link<?= $activePage === 'search' ? ' active' : '' ?>">Arama</a>
+      <a href="files.php" class="nav-link<?= $activePage === 'files' ? ' active' : '' ?>">Dosya Paylaşımı</a>
+      <?php if (isInstructor()): ?>
+        <a href="lesson-add.php" class="nav-link<?= $activePage === 'lesson-add' ? ' active' : '' ?>">+ Ders Ekle</a>
+      <?php endif; ?>
     </nav>
+
     <div class="nav-actions">
-      <a href="login.html" class="btn btn-secondary">Giriş Yap</a>
-      <a href="register.html" class="btn">Kayıt Ol</a>
+      <?php if ($user !== null): ?>
+        <?php $badgeModifier = $user['role'] === 'instructor' ? 'user-badge--instructor' : 'user-badge--student'; ?>
+        <span class="user-badge <?= $badgeModifier ?>">
+          <strong><?= e($user['username']) ?></strong> (<?= e(roleLabel($user['role'])) ?>)
+        </span>
+        <form method="POST" action="logout.php" class="inline-form">
+          <input type="hidden" name="csrf_token" value="<?= e($csrfToken) ?>">
+          <button type="submit" class="btn btn-danger">Çıkış Yap</button>
+        </form>
+      <?php else: ?>
+        <span class="user-badge">Ziyaretçi</span>
+        <a href="login.php" class="btn btn-secondary">Giriş Yap</a>
+        <a href="register.php" class="btn">Kayıt Ol</a>
+      <?php endif; ?>
     </div>
   </header>
-
-  <main class="page-container page-container--narrow">
-    <section class="content-card">
-      <h1 class="card-title"><?= e($heading) ?></h1>
-      <div class="alert-box <?= $alertClass ?>">
-        <?php if (count($messages) === 1): ?>
-          <p><?= e($messages[0]) ?></p>
-        <?php else: ?>
-          <ul>
-            <?php foreach ($messages as $message): ?>
-              <li><?= e($message) ?></li>
-            <?php endforeach; ?>
-          </ul>
-        <?php endif; ?>
-      </div>
-      <div class="form-actions">
-        <a href="<?= e($primaryHref) ?>" class="btn"><?= e($primaryLabel) ?></a>
-        <?php if ($secondaryHref !== null && $secondaryLabel !== null): ?>
-          <a href="<?= e($secondaryHref) ?>" class="btn btn-secondary"><?= e($secondaryLabel) ?></a>
-        <?php endif; ?>
-      </div>
-    </section>
-  </main>
-</body>
-</html>
 <?php
-    exit;
+}
+
+/**
+ * Tek seferlik oturum bildirim mesajı varsa ekranda gösterir.
+ */
+function renderFlashMessage(): void
+{
+    $flash = getFlash();
+    if ($flash === null || $flash['message'] === '') {
+        return;
+    }
+
+    $alertClass = $flash['type'] === 'success' ? 'alert-success' : 'alert-error';
+    ?>
+    <div class="alert-box <?= $alertClass ?>" role="status">
+      <p><?= e($flash['message']) ?></p>
+    </div>
+<?php
 }

@@ -8,8 +8,8 @@ function getDbConnection(): PDO
 {
     $host = getenv('DB_HOST') ?: '127.0.0.1';
     $dbName = getenv('DB_NAME') ?: 'learnit';
-    $user = getenv('DB_USER') ?: 'root';
-    $pass = getenv('DB_PASS') ?: '';
+    $user = getenv('DB_USER') ?: 'ulas';
+    $pass = getenv('DB_PASS') ?: '1234';
 
     $dsn = "mysql:host={$host};dbname={$dbName};charset=utf8mb4";
 

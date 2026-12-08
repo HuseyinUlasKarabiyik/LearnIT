@@ -1,3 +1,10 @@
+<?php
+declare(strict_types=1);
+
+require_once __DIR__ . '/helpers.php';
+
+startAppSession();
+?>
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -8,25 +15,7 @@
 </head>
 <body>
 
-  <!-- Üst Menü -->
-  <header>
-    <a href="index.html" class="brand">
-      <span>&lt;/&gt;</span> LearnIT
-    </a>
-
-    <nav class="nav-links" aria-label="Ana Menü">
-      <a href="index.html" class="nav-link">Dersler</a>
-      <a href="search.html" class="nav-link active">Arama</a>
-      <a href="files.html" class="nav-link">Dosya Paylaşımı</a>
-      <a href="lesson-add.html" class="nav-link">+ Ders Ekle</a>
-    </nav>
-
-    <div class="nav-actions">
-      <span class="user-badge">Ziyaretçi</span>
-      <a href="login.html" class="btn btn-secondary">Giriş Yap</a>
-      <a href="register.html" class="btn">Kayıt Ol</a>
-    </div>
-  </header>
+  <?php renderHeader('search'); ?>
 
   <!-- Arama Ana İçerik -->
   <main class="page-container">
@@ -39,9 +28,9 @@
 
     <!-- Arama Formu -->
     <section class="content-card">
-      <form class="post-form post-form--no-margin" method="GET" action="search.html">
+      <form class="post-form post-form--no-margin" method="GET" action="search.php">
         <div class="search-bar-grid">
-          <input type="search" name="q" placeholder="Anahtar kelime yazın (örn: Linux, B-Tree, PHP)..." required>
+          <input type="search" name="q" value="<?= e((string) ($_GET['q'] ?? '')) ?>" placeholder="Anahtar kelime yazın (örn: Linux, B-Tree, PHP)..." required>
 
           <select name="scope" aria-label="Arama Kapsamı">
             <option value="all">Tüm İçerikler</option>
@@ -79,7 +68,7 @@
             </div>
           </div>
           <div class="file-actions">
-            <a href="index.html?lesson_id=1" class="btn btn-secondary btn-sm">Derse Git</a>
+            <a href="index.php?lesson_id=1" class="btn btn-secondary btn-sm">Derse Git</a>
           </div>
         </article>
 
@@ -95,7 +84,7 @@
             </div>
           </div>
           <div class="file-actions">
-            <a href="index.html?lesson_id=2" class="btn btn-secondary btn-sm">Derse Git</a>
+            <a href="index.php?lesson_id=2" class="btn btn-secondary btn-sm">Derse Git</a>
           </div>
         </article>
 
@@ -112,7 +101,7 @@
             </div>
           </div>
           <div class="file-actions">
-            <a href="files.html" class="btn btn-secondary btn-sm">Dosyalara Git</a>
+            <a href="files.php" class="btn btn-secondary btn-sm">Dosyalara Git</a>
           </div>
         </article>
       </div>
